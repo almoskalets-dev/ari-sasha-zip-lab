@@ -1,7 +1,9 @@
 name: Room dispatcher probe
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - exp/room-dispatcher-probe
 
 permissions:
   contents: read
