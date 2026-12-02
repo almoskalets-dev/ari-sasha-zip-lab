@@ -142,8 +142,7 @@ def process_event(event: dict[str, Any], state: dict[str, Any] | None = None) ->
 
 def main() -> None:
     event = json.load(sys.stdin)
-    state = json.load(sys.stdin) if False else None
-    print(json.dumps(process_event(event, state), ensure_ascii=False, indent=2))
+    print(json.dumps(process_event(event), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
