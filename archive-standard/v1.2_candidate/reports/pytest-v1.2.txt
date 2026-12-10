@@ -1,0 +1,81 @@
+Archive validator v1.2 candidate test report
+Run timestamp (UTC): 2026-11-27T22:47:22Z
+Python: 3.13.5
+Platform: Linux-6.18.57-x86_64-with-glibc2.41
+pytest: 9.0.2
+jsonschema: 4.26.0
+rfc3339-validator: 0.1.4
+Command: PYTHONPATH=v1.2_candidate pytest -v tests/
+Result: 58 passed, 0 failed, 0 skipped
+Skipped reasons: none (no tests skipped)
+
+--- pytest output ---
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python3
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.57-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/archive_work
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 58 items
+
+tests/test_corrupted_packages.py::test_valid_package_passes PASSED       [  1%]
+tests/test_corrupted_packages.py::test_bad_hash_fails PASSED             [  3%]
+tests/test_corrupted_packages.py::test_missing_attachment_fails PASSED   [  5%]
+tests/test_corrupted_packages.py::test_phantom_reply_reference_fails PASSED [  6%]
+tests/test_corrupted_packages.py::test_unknown_actor_fails PASSED        [  8%]
+tests/test_corrupted_packages.py::test_duplicate_event_id_fails PASSED   [ 10%]
+tests/test_corrupted_packages.py::test_broken_seq_sequence_fails PASSED  [ 12%]
+tests/test_nested_symlink_dir_in_package.py::test_nested_symlink_dir_escaping_package_rejected PASSED [ 13%]
+tests/test_v1_2_audit_fixes.py::test_drive_and_backslash_paths_rejected[C:outside.txt-Unsafe or forbidden path in integrity.files] PASSED [ 15%]
+tests/test_v1_2_audit_fixes.py::test_drive_and_backslash_paths_rejected[D:sub/file.txt-Unsafe or forbidden path in integrity.files] PASSED [ 17%]
+tests/test_v1_2_audit_fixes.py::test_drive_and_backslash_paths_rejected[\\outside.txt-manifest schema:] PASSED [ 18%]
+tests/test_v1_2_audit_fixes.py::test_drive_and_backslash_paths_rejected[C:\\outside.txt-manifest schema:] PASSED [ 20%]
+tests/test_v1_2_audit_fixes.py::test_drive_and_backslash_paths_rejected[C:/outside.txt-manifest schema:] PASSED [ 22%]
+tests/test_v1_2_audit_fixes.py::test_windows_forbidden_chars_in_attachment_filename_rejected[bad:name.txt] PASSED [ 24%]
+tests/test_v1_2_audit_fixes.py::test_windows_forbidden_chars_in_attachment_filename_rejected[bad*name.txt] PASSED [ 25%]
+tests/test_v1_2_audit_fixes.py::test_windows_forbidden_chars_in_attachment_filename_rejected[bad?name.txt] PASSED [ 27%]
+tests/test_v1_2_audit_fixes.py::test_windows_forbidden_chars_in_attachment_filename_rejected[bad"name.txt] PASSED [ 29%]
+tests/test_v1_2_audit_fixes.py::test_windows_forbidden_chars_in_attachment_filename_rejected[bad<name.txt] PASSED [ 31%]
+tests/test_v1_2_audit_fixes.py::test_windows_forbidden_chars_in_attachment_filename_rejected[bad>name.txt] PASSED [ 32%]
+tests/test_v1_2_audit_fixes.py::test_windows_forbidden_chars_in_attachment_filename_rejected[bad|name.txt] PASSED [ 34%]
+tests/test_v1_2_audit_fixes.py::test_attachments_dir_symlink_rejected PASSED [ 36%]
+tests/test_v1_2_audit_fixes.py::test_messages_and_tools_scope_without_tools_is_allowed_when_valid PASSED [ 37%]
+tests/test_v1_2_audit_fixes.py::test_unresolved_gap_rejected_under_full_source_captured PASSED [ 39%]
+tests/test_v1_2_edge_cases.py::test_missing_transcript_jsonl_in_integrity_fails PASSED [ 41%]
+tests/test_v1_2_edge_cases.py::test_existing_transcript_md_missing_from_integrity_fails PASSED [ 43%]
+tests/test_v1_2_edge_cases.py::test_unsafe_integrity_path_fails[\\etc\\passwd-manifest schema:] PASSED [ 44%]
+tests/test_v1_2_edge_cases.py::test_unsafe_integrity_path_fails[../outside.txt-manifest schema:] PASSED [ 46%]
+tests/test_v1_2_edge_cases.py::test_unsafe_integrity_path_fails[sub/../../outside.txt-manifest schema:] PASSED [ 48%]
+tests/test_v1_2_edge_cases.py::test_unsafe_integrity_path_fails[/abs.txt-manifest schema:] PASSED [ 50%]
+tests/test_v1_2_edge_cases.py::test_unsafe_integrity_path_fails[folder/file.txt:stream-Unsafe or forbidden path in integrity.files] PASSED [ 51%]
+tests/test_v1_2_edge_cases.py::test_unsafe_integrity_path_fails[sub/CON/file.txt-Unsafe or forbidden path in integrity.files] PASSED [ 53%]
+tests/test_v1_2_edge_cases.py::test_attachment_path_traversal_name_fails[../secret.txt] PASSED [ 55%]
+tests/test_v1_2_edge_cases.py::test_attachment_path_traversal_name_fails[..\\secret.txt] PASSED [ 56%]
+tests/test_v1_2_edge_cases.py::test_attachment_path_traversal_name_fails[sub/file.txt] PASSED [ 58%]
+tests/test_v1_2_edge_cases.py::test_attachment_path_traversal_name_fails[..] PASSED [ 60%]
+tests/test_v1_2_edge_cases.py::test_attachment_path_traversal_name_fails[.] PASSED [ 62%]
+tests/test_v1_2_edge_cases.py::test_duplicate_tool_result_for_same_correlation_fails PASSED [ 63%]
+tests/test_v1_2_final_audit.py::test_invalid_gap_bounds_and_bool_rejected[-1-manifest schema:] PASSED [ 65%]
+tests/test_v1_2_final_audit.py::test_invalid_gap_bounds_and_bool_rejected[0-manifest schema:] PASSED [ 67%]
+tests/test_v1_2_final_audit.py::test_invalid_gap_bounds_and_bool_rejected[99-after_seq must be integer in 1..] PASSED [ 68%]
+tests/test_v1_2_final_audit.py::test_invalid_gap_bounds_and_bool_rejected[True-manifest schema:] PASSED [ 70%]
+tests/test_v1_2_final_audit.py::test_invalid_gap_bounds_and_bool_rejected[False-manifest schema:] PASSED [ 72%]
+tests/test_v1_2_final_audit.py::test_unavailable_attachment_under_full_source_without_gap_rejected PASSED [ 74%]
+tests/test_v1_2_final_audit.py::test_incomplete_tool_payload_with_unrelated_gap_rejected PASSED [ 75%]
+tests/test_v1_2_final_audit.py::test_broken_attachments_dir_symlink_rejected PASSED [ 77%]
+tests/test_v1_2_final_audit.py::test_attachment_file_symlink_rejected PASSED [ 79%]
+tests/test_v1_2_final_audit.py::test_windows_reserved_and_trailing_names_rejected[CON] PASSED [ 81%]
+tests/test_v1_2_final_audit.py::test_windows_reserved_and_trailing_names_rejected[NUL] PASSED [ 82%]
+tests/test_v1_2_final_audit.py::test_windows_reserved_and_trailing_names_rejected[COM1] PASSED [ 84%]
+tests/test_v1_2_final_audit.py::test_windows_reserved_and_trailing_names_rejected[COM1.txt] PASSED [ 86%]
+tests/test_v1_2_final_audit.py::test_windows_reserved_and_trailing_names_rejected[trailing_space.txt ] PASSED [ 87%]
+tests/test_v1_2_final_audit.py::test_windows_reserved_and_trailing_names_rejected[trailing_dot.txt.] PASSED [ 89%]
+tests/test_v1_2_patch_final.py::test_nested_windows_stream_drive_and_reserved_segment_rejected[folder/C:outside.txt] PASSED [ 91%]
+tests/test_v1_2_patch_final.py::test_nested_windows_stream_drive_and_reserved_segment_rejected[folder/file.txt:stream] PASSED [ 93%]
+tests/test_v1_2_patch_final.py::test_nested_windows_stream_drive_and_reserved_segment_rejected[sub/CON/file.txt] PASSED [ 94%]
+tests/test_v1_2_patch_final.py::test_out_of_range_int_gap_bound_rejected_in_logic[99] PASSED [ 96%]
+tests/test_v1_2_patch_final.py::test_bool_gap_bound_rejected_by_schema PASSED [ 98%]
+tests/test_v1_2_patch_final.py::test_unavailable_attachment_with_unrelated_gap_rejected PASSED [100%]
+
+============================== 58 passed in 1.47s ==============================

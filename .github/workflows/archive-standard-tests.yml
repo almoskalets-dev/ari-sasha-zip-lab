@@ -1,0 +1,27 @@
+name: Archive Standard v1.2 candidate tests
+
+on:
+  push:
+    paths:
+      - 'archive-standard/**'
+      - '.github/workflows/archive-standard-tests.yml'
+  pull_request:
+    paths:
+      - 'archive-standard/**'
+      - '.github/workflows/archive-standard-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pytest jsonschema rfc3339-validator
+      - name: Run v1.2 candidate tests
+        working-directory: archive-standard/v1.2_candidate
+        env:
+          PYTHONPATH: v1.2_candidate
+        run: python -m pytest -q tests/

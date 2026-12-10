@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lab.archive/schemas/transcript-event.v1.schema.json",
+  "title": "Transcript Canonical Event",
+  "type": "object",
+  "required": ["event_id", "thread_id", "seq", "ts", "ts_precision", "actor_id", "event_type", "event_provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": { "type": "string", "pattern": "^evt_[a-zA-Z0-9_-]+$" },
+    "thread_id": { "type": "string", "pattern": "^thr_[a-zA-Z0-9_-]+$" },
+    "seq": { "type": "integer", "minimum": 1 },
+    "ts": { "type": ["string", "null"], "format": "date-time" },
+    "ts_precision": { "type": "string", "enum": ["exact", "approximate", "unknown"] },
+    "actor_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "event_type": {
+      "type": "string",
+      "enum": ["message", "critique", "correction", "tool_call", "tool_result", "system_note"]
+    },
+    "event_provenance": {
+      "type": "object",
+      "required": ["source_platform", "export_method", "fidelity"],
+      "additionalProperties": false,
+      "properties": {
+        "source_platform": {
+          "type": "string",
+          "enum": ["chatgpt", "gemini", "notion", "manual"]
+        },
+        "export_method": {
+          "type": "string",
+          "enum": ["official_export", "api", "manual_copy", "pasted_fragments"]
+        },
+        "fidelity": {
+          "type": "string",
+          "enum": ["verbatim", "reconstructed", "edited_excerpt"]
+        },
+        "source_note": { "type": ["string", "null"] }
+      }
+    },
+    "content": { "type": ["string", "null"] },
+    "reply_to_seq": { "type": ["integer", "null"], "minimum": 1 },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["attachment_id", "filename", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "attachment_id": { "type": "string", "pattern": "^att_[a-zA-Z0-9_-]+$" },
+          "filename": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["saved", "unavailable_in_source"] }
+        }
+      }
+    },
+    "correction_meta": {
+      "type": "object",
+      "required": ["target_event_id", "target_seq", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "target_event_id": { "type": "string", "pattern": "^evt_[a-zA-Z0-9_-]+$" },
+        "target_seq": { "type": "integer", "minimum": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tool_call_meta": {
+      "type": "object",
+      "required": ["correlation_id", "tool_name", "parent_seq", "arguments_availability"],
+      "additionalProperties": false,
+      "properties": {
+        "correlation_id": { "type": "string", "pattern": "^corr_[a-zA-Z0-9_-]+$" },
+        "tool_name": { "type": "string", "minLength": 1 },
+        "parent_seq": { "type": "integer", "minimum": 1 },
+        "arguments_availability": { "type": "string", "enum": ["captured", "summary_only", "unavailable"] },
+        "arguments": { "type": ["object", "array", "string", "null"] }
+      }
+    },
+    "tool_result_meta": {
+      "type": "object",
+      "required": ["correlation_id", "tool_call_event_id", "tool_name", "result_availability"],
+      "additionalProperties": false,
+      "properties": {
+        "correlation_id": { "type": "string", "pattern": "^corr_[a-zA-Z0-9_-]+$" },
+        "tool_call_event_id": { "type": "string", "pattern": "^evt_[a-zA-Z0-9_-]+$" },
+        "tool_name": { "type": "string", "minLength": 1 },
+        "result_availability": { "type": "string", "enum": ["captured", "summary_only", "unavailable"] },
+        "output": { "type": ["object", "array", "string", "null"] }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": { "event_type": { "enum": ["message", "critique", "system_note"] } },
+      "required": ["content"],
+      "not": { "anyOf": [{ "required": ["correction_meta"] }, { "required": ["tool_call_meta"] }, { "required": ["tool_result_meta"] }] }
+    },
+    {
+      "properties": { "event_type": { "const": "correction" } },
+      "required": ["correction_meta", "content"],
+      "not": { "anyOf": [{ "required": ["tool_call_meta"] }, { "required": ["tool_result_meta"] }] }
+    },
+    {
+      "properties": { "event_type": { "const": "tool_call" } },
+      "required": ["tool_call_meta"],
+      "not": { "anyOf": [{ "required": ["correction_meta"] }, { "required": ["tool_result_meta"] }] }
+    },
+    {
+      "properties": { "event_type": { "const": "tool_result" } },
+      "required": ["tool_result_meta"],
+      "not": { "anyOf": [{ "required": ["correction_meta"] }, { "required": ["tool_call_meta"] }] }
+    }
+  ],
+  "allOf": [
+    {
+      "if": { "properties": { "ts": { "type": "null" } } },
+      "then": { "properties": { "ts_precision": { "const": "unknown" } } }
+    }
+  ]
+}
